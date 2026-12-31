@@ -20,10 +20,11 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('my-diagram-app');
   });
 
-  it('should render title', () => {
+  it('should render the application heading without changing the diagram name', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, my-diagram-app');
+    expect(compiled.querySelector('h1')?.textContent?.trim()).toBe('Angular Floor Planner');
+    expect(compiled.querySelector('#diagramName')?.textContent?.trim()).toBe('Untitled Diagram');
   });
 });
